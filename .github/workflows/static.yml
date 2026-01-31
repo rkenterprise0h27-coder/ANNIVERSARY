@@ -1,0 +1,446 @@
+!DOCTYPE html
+html lang=en
+head
+    meta charset=UTF-8
+    meta name=viewport content=width=device-width, initial-scale=1.0
+    titleOur Infinite Journey  Muskan Pandeytitle
+    
+    !-- Design Assets --
+    link href=httpsfonts.googleapis.comcss2family=Interwght@300;400;600&family=Playfair+Displayital,wght@0,700;1,700&family=Dancing+Scriptwght@600&display=swap rel=stylesheet
+    script src=httpscdnjs.cloudflare.comajaxlibsgsap3.12.2gsap.min.jsscript
+    script src=httpscdnjs.cloudflare.comajaxlibsgsap3.12.2ScrollTrigger.min.jsscript
+    script src=httpscdn.jsdelivr.netnpmcanvas-confetti@1.6.0distconfetti.browser.min.jsscript
+
+    style
+        root {
+            --bg #08080a;
+            --accent #ff4d6d;  Soft Rose 
+            --gold #d4af37;
+            --glass rgba(255, 255, 255, 0.03);
+            --glass-border rgba(255, 255, 255, 0.1);
+            --text-white #f0f0f0;
+        }
+
+         {
+            margin 0;
+            padding 0;
+            box-sizing border-box;
+            cursor none;
+        }
+
+        body {
+            background-color var(--bg);
+            color var(--text-white);
+            font-family 'Inter', sans-serif;
+            overflow-x hidden;
+            overflow-y hidden;  Hidden until enter is clicked 
+        }
+
+         Custom Cinematic Cursor 
+        #cursor {
+            width 30px;
+            height 30px;
+            border 1px solid var(--accent);
+            border-radius 50%;
+            position fixed;
+            pointer-events none;
+            z-index 9999;
+            transition transform 0.15s ease-out;
+            display flex;
+            justify-content center;
+            align-items center;
+        }
+        #cursor-dot {
+            width 4px;
+            height 4px;
+            background white;
+            border-radius 50%;
+        }
+
+         Experience Intro Overlay 
+        #intro-overlay {
+            position fixed;
+            inset 0;
+            background var(--bg);
+            z-index 1000;
+            display flex;
+            flex-direction column;
+            justify-content center;
+            align-items center;
+            transition opacity 1s ease;
+        }
+
+        .enter-btn {
+            background transparent;
+            border 1px solid var(--glass-border);
+            padding 1.5rem 3rem;
+            color var(--gold);
+            font-family 'Playfair Display';
+            font-size 1.2rem;
+            letter-spacing 5px;
+            text-transform uppercase;
+            cursor pointer;
+            position relative;
+            overflow hidden;
+            transition all 0.4s;
+        }
+        .enter-btnhover {
+            border-color var(--accent);
+            box-shadow 0 0 30px rgba(255, 77, 109, 0.2);
+        }
+
+         Background Canvas 
+        #canvas-bg {
+            position fixed;
+            top 0;
+            left 0;
+            z-index 1;
+            opacity 0.6;
+        }
+
+        .main-content {
+            position relative;
+            z-index 2;
+        }
+
+         Scenes 
+        .scene {
+            height 100vh;
+            width 100%;
+            display flex;
+            flex-direction column;
+            justify-content center;
+            align-items center;
+            padding 2rem;
+            text-align center;
+        }
+
+        .hero-title {
+            font-family 'Playfair Display', serif;
+            font-size clamp(3rem, 12vw, 9rem);
+            font-weight 700;
+            line-height 1.1;
+            margin-bottom 20px;
+            opacity 0;
+        }
+
+        .highlight {
+            color var(--accent);
+            font-style italic;
+        }
+
+        .sub-text {
+            font-size 1rem;
+            letter-spacing 6px;
+            text-transform uppercase;
+            color var(--gold);
+            opacity 0;
+        }
+
+         Glass Narrative Cards 
+        .story-card {
+            background var(--glass);
+            backdrop-filter blur(20px);
+            border 1px solid var(--glass-border);
+            padding 4rem;
+            border-radius 40px;
+            max-width 800px;
+            opacity 0;
+            transform translateY(50px);
+        }
+
+        .love-letter {
+            font-family 'Dancing Script', cursive;
+            font-size 2rem;
+            color #ffb3c1;
+            line-height 1.5;
+        }
+
+         Floating Moments 
+        .moment-grid {
+            display grid;
+            grid-template-columns repeat(3, 1fr);
+            gap 20px;
+            width 100%;
+            max-width 1000px;
+        }
+
+        .moment-item {
+            background var(--glass);
+            border 1px solid var(--glass-border);
+            padding 2rem;
+            border-radius 20px;
+            text-align left;
+        }
+
+        .moment-item h3 {
+            color var(--gold);
+            margin-bottom 10px;
+            font-family 'Playfair Display';
+        }
+
+         Scroll Progress 
+        .progress-bar {
+            position fixed;
+            top 0;
+            left 0;
+            height 3px;
+            background linear-gradient(to right, var(--gold), var(--accent));
+            z-index 10000;
+            width 0%;
+        }
+
+        .scroll-hint {
+            position absolute;
+            bottom 40px;
+            opacity 0.5;
+            font-size 0.8rem;
+            letter-spacing 3px;
+        }
+
+        @media (max-width 768px) {
+            .hero-title { font-size 4rem; }
+            .moment-grid { grid-template-columns 1fr; }
+            .story-card { padding 2rem; }
+        }
+    style
+head
+body
+
+    div id=cursordiv id=cursor-dotdivdiv
+    div class=progress-bardiv
+
+    !-- Entrance Screen --
+    div id=intro-overlay
+        p style=margin-bottom 20px; letter-spacing 3px; font-size 0.9rem;2024 • 2025p
+        button class=enter-btn onclick=startExperience()Unlock the Journeybutton
+    div
+
+    canvas id=canvas-bgcanvas
+
+    div class=main-content
+        !-- Scene 1 The Name --
+        section class=scene
+            p class=sub-text id=sub1To my most favorite personp
+            h1 class=hero-title id=title1Muskan brspan class=highlightPandeyspanh1
+            div class=scroll-hintSCROLL TO BEGINdiv
+        section
+
+        !-- Scene 2 The Heart --
+        section class=scene
+            div class=story-card id=card1
+                h2 style=font-family 'Playfair Display'; margin-bottom 20px;Another Year of Ush2
+                p class=love-letter
+                    In the quiet moments and the loud ones, in the laughter and the dreams we share... 
+                    every second with you feels like home. You are my greatest adventure, Muskan.
+                p
+            div
+        section
+
+        !-- Scene 3 Why You --
+        section class=scene
+            div class=moment-grid
+                div class=moment-item id=m1
+                    h3The Lighth3
+                    pThe way you walk into a room and instantly make everything feel brighter and more beautiful.p
+                div
+                div class=moment-item id=m2
+                    h3The Strengthh3
+                    pYour kindness is your power. Thank you for being the heart of everything we are.p
+                div
+                div class=moment-item id=m3
+                    h3The Futureh3
+                    pWherever we go, as long as it's together, I know it's going to be extraordinary.p
+                div
+            div
+        section
+
+        !-- Scene 4 Finale --
+        section class=scene
+            h2 class=sub-text style=margin-bottom 20px;Happiest Anniversaryh2
+            h1 class=hero-title style=font-size 5rem;I Love You brspan class=highlightAlways.spanh1
+            button class=enter-btn style=margin-top 30px; onclick=fireworks()Celebrate Usbutton
+        section
+    div
+
+    script
+         GSAP Initialization
+        gsap.registerPlugin(ScrollTrigger);
+
+         Custom Cursor Movement
+        const cursor = document.querySelector('#cursor');
+        document.addEventListener('mousemove', (e) = {
+            gsap.to(cursor, {
+                x e.clientX - 15,
+                y e.clientY - 15,
+                duration 0.5,
+                ease power3.out
+            });
+        });
+
+         Particle System (Floating Bokeh)
+        const canvas = document.getElementById('canvas-bg');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function initCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random()  canvas.width;
+                this.y = Math.random()  canvas.height;
+                this.size = Math.random()  15 + 2;
+                this.speedY = Math.random()  0.4 + 0.1;
+                this.opacity = Math.random()  0.5;
+                this.color = Math.random()  0.5  '#ff4d6d'  '#d4af37';
+            }
+            update() {
+                this.y -= this.speedY;
+                if (this.y  -20) this.reset();
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI  2);
+                ctx.fillStyle = this.color;
+                ctx.globalAlpha = this.opacity;
+                ctx.fill();
+                ctx.shadowBlur = 15;
+                ctx.shadowColor = this.color;
+            }
+        }
+
+        for (let i = 0; i  50; i++) particles.push(new Particle());
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p = {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+
+         Start Experience Function
+        function startExperience() {
+            document.body.style.overflowY = 'auto';
+            gsap.to(#intro-overlay, { opacity 0, duration 1.5, onComplete () = {
+                document.getElementById(intro-overlay).style.display = none;
+            }});
+
+             Initial Scene Animation
+            const tl = gsap.timeline();
+            tl.to(#title1, { opacity 1, y 0, duration 1.5, ease power4.out })
+              .to(#sub1, { opacity 1, duration 1 }, -=0.5);
+        }
+
+         Scroll Animations
+        gsap.to(.progress-bar, {
+            width 100%,
+            scrollTrigger { scrub 0.5 }
+        });
+
+        gsap.to(#card1, {
+            scrollTrigger {
+                trigger #card1,
+                start top 80%,
+            },
+            opacity 1,
+            y 0,
+            duration 1.5,
+            ease power3.out
+        });
+
+        gsap.from(.moment-item, {
+            scrollTrigger {
+                trigger .moment-grid,
+                start top 70%,
+            },
+            y 100,
+            opacity 0,
+            stagger 0.3,
+            duration 1.2,
+            ease power4.out
+        });
+
+         Celebration
+        function fireworks() {
+            const end = Date.now() + (5  1000);
+            const colors = ['#ff4d6d', '#d4af37', '#ffffff'];
+
+            (function frame() {
+                confetti({
+                    particleCount 3,
+                    angle 60,
+                    spread 55,
+                    origin { x 0 },
+                    colors colors
+                });
+                confetti({
+                    particleCount 3,
+                    angle 120,
+                    spread 55,
+                    origin { x 1 },
+                    colors colors
+                });
+
+                if (Date.now()  end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        }
+
+         Resize Handling
+        window.addEventListener('resize', initCanvas);
+        initCanvas();
+        animateParticles();
+    script
+body
+html# Simple workflow for deploying static content to GitHub Pages
+name: Deploy static content to Pages
+
+on:
+  # Runs on pushes targeting the default branch
+  push:
+    branches: ["main"]
+
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
+# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
+# However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  # Single deploy job since we're just deploying
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          # Upload entire repository
+          path: '.'
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
